@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="Toys World car logo">
+  <ellipse cx="60" cy="74" rx="48" ry="4" fill="#000" opacity=".12"/>
+  <!-- seat back -->
+  <path d="M22 18c0-6 4-9 10-9h10c5 0 8 3 8 8v20H22z" fill="#3F7FD1" stroke="#1F3F7A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M27 18c0-3 2-5 5-5h9c3 0 4 2 4 5v14H27z" fill="#6FA5EE"/>
+  <!-- body -->
+  <path d="M8 46c0-9 6-14 16-14h36c8 0 12 3 18 8l14 6c9 3 14 8 14 14v4c0 4-3 6-7 6H15c-4 0-7-3-7-7z" fill="#FFC928" stroke="#1F3F7A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M14 44c2-5 6-7 12-7h30c-2 4-6 6-12 6z" fill="#FFE27A"/>
+  <!-- hood / windshield -->
+  <path d="M56 32c6 0 12 2 18 7l8 6c-8 2-18 1-26-3z" fill="#3F7FD1" stroke="#1F3F7A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- steering -->
+  <path d="M66 36l6-16" stroke="#1F3F7A" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="73" cy="17" rx="11" ry="4" fill="#fff" stroke="#1F3F7A" stroke-width="2.5"/>
+  <!-- headlight + bumper -->
+  <circle cx="98" cy="52" r="4.5" fill="#BFE3FF" stroke="#1F3F7A" stroke-width="2"/>
+  <rect x="80" y="62" width="30" height="7" rx="3.5" fill="#F25C54" stroke="#1F3F7A" stroke-width="2"/>
+  <!-- wheels -->
+  <circle cx="28" cy="64" r="11" fill="#2A2F45" stroke="#1F3F7A" stroke-width="2"/>
+  <circle cx="28" cy="64" r="4.5" fill="#D9DEEA"/>
+  <circle cx="84" cy="64" r="11" fill="#2A2F45" stroke="#1F3F7A" stroke-width="2"/>
+  <circle cx="84" cy="64" r="4.5" fill="#D9DEEA"/>
+</svg>
