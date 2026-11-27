@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { STORE, CATEGORIES } from "../data/products";
 import { waLink, generalMessage } from "../lib/whatsapp";
 import { WhatsAppIcon, PinIcon, PhoneIcon, MailIcon, ClockIcon } from "./Icons";
@@ -19,7 +19,7 @@ export default function Footer() {
                 <span className="brand-tag">{STORE.tagline}</span>
               </span>
             </Link>
-            <p>Karachi's happy place for kids' ride-on cars, bikes, scooters and toys. Quality you can trust, prices you'll love.</p>
+            <p>Karachi's happy place for kids' ride-on jeeps, electric bikes and scooters. Quality you can trust, prices you'll love.</p>
             <a className="btn btn-wa" href={waLink(generalMessage)} target="_blank" rel="noreferrer">
               <WhatsAppIcon size={18} /> Chat with us
             </a>

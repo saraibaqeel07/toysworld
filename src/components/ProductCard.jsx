@@ -17,14 +17,15 @@ export default function ProductCard({ product, delay = 0, pop = false }) {
         <ProductMedia product={product} />
       </Link>
       <div className="card-body">
-        <span className="card-cat">{cat?.name} · {product.age}</span>
+        <span className="card-cat">{cat?.name}{product.age ? ` · ${product.age}` : ""}</span>
         <h3 className="card-title"><Link to={`/product/${product.id}`}>{product.name}</Link></h3>
         <p className="card-short">{product.short}</p>
         <div className="card-colors" aria-label="Available colours">
-          {product.colors.map((c) => <span key={c} style={{ background: c }} />)}
+          {product.colors.map((c) => <span key={c.name} style={{ background: c.hex }} title={c.name} />)}
+          <small>{product.colors.map((c) => c.name).join(" / ")}</small>
         </div>
         <div className="card-foot">
-          <div className="price">
+          <div className={`price ${product.price == null ? "price-ask" : ""}`}>
             <strong>{formatPrice(product.price)}</strong>
             {product.oldPrice && <s>{formatPrice(product.oldPrice)}</s>}
           </div>

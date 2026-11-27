@@ -9,7 +9,7 @@ export const productOrderMessage = (p, { color, qty = 1 } = {}) => {
     `I'd like to order:`,
     ``,
     `🧸 *${p.name}*`,
-    `💰 Price: ${formatPrice(p.price)}`,
+    p.price == null ? `💰 Price: please share the price` : `💰 Price: ${formatPrice(p.price)}`,
     `🔢 Quantity: ${qty}`,
   ];
   if (color) lines.push(`🎨 Colour: ${color}`);

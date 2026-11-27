@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PRODUCTS, getProduct, getCategory, formatPrice } from "../data/products";
 import { waLink, productOrderMessage } from "../lib/whatsapp";
@@ -6,12 +6,6 @@ import ProductMedia from "../components/ProductMedia";
 import ProductCard from "../components/ProductCard";
 import NotFound from "./NotFound";
 import { WhatsAppIcon, CheckIcon, TruckIcon, CashIcon, ShieldIcon, PhoneIcon } from "../components/Icons";
-
-const COLOR_NAMES = {
-  "#E53935": "Red", "#F25C54": "Red", "#FFFFFF": "White", "#212121": "Black", "#1E88E5": "Blue", "#3F7FD1": "Blue",
-  "#FFC928": "Yellow", "#E91E63": "Pink", "#F8BBD0": "Light Pink", "#4CC38A": "Green", "#FF9800": "Orange", "#C68B59": "Brown",
-};
-const colorName = (hex) => COLOR_NAMES[hex.toUpperCase()] || hex;
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -27,8 +21,19 @@ export default function ProductDetail() {
   const chosen = color ?? product.colors[0];
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
   const related = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
-  const orderHref = waLink(productOrderMessage(product, { color: colorName(chosen), qty }));
+  const orderHref = waLink(productOrderMessage(product, { color: chosen?.name, qty }));
   const imgCount = Math.max(product.images.length, 1);
+  const total = formatPrice(product.price == null ? null : product.price * qty);
+
+  const pickColor = (c) => {
+    setColor(c);
+    if (c.img != null) setImg(c.img);
+  };
+  const pickImage = (i) => {
+    setImg(i);
+    const match = product.colors.find((c) => c.img === i);
+    if (match) setColor(match);
+  };
 
   return (
     <>
@@ -43,12 +48,12 @@ export default function ProductDetail() {
               <div className="gallery-main">
                 {product.badge && <span className={`badge badge-${product.badge.toLowerCase().replace(/\s/g, "-")}`}>{product.badge}</span>}
                 <div className="gallery-blob" aria-hidden="true" />
-                <ProductMedia product={product} index={img} className="gallery-media" />
+                <ProductMedia key={img} product={product} index={img} className="gallery-media" />
               </div>
               {imgCount > 1 && (
                 <div className="thumbs">
                   {product.images.map((src, i) => (
-                    <button key={src} className={`thumb ${i === img ? "is-active" : ""}`} onClick={() => setImg(i)} aria-label={`Image ${i + 1}`}>
+                    <button key={src} className={`thumb ${i === img ? "is-active" : ""}`} onClick={() => pickImage(i)} aria-label={`Image ${i + 1}`}>
                       <img src={src} alt="" />
                     </button>
                   ))}
@@ -60,7 +65,8 @@ export default function ProductDetail() {
               <span className="card-cat">{cat?.name}</span>
               <h1>{product.name}</h1>
               <div className="info-meta">
-                <span className="pill">👶 Age {product.age}</span>
+                {product.age && <span className="pill">👶 Age {product.age}</span>}
+                <span className="pill">🔋 12V Battery</span>
                 <span className="pill pill-green"><CheckIcon size={14} /> In stock</span>
               </div>
 
@@ -72,10 +78,10 @@ export default function ProductDetail() {
               <p className="info-desc">{product.short}</p>
 
               <div className="opt">
-                <span className="opt-label">Colour: <strong>{colorName(chosen)}</strong></span>
+                <span className="opt-label">Colour: <strong>{chosen?.name}</strong></span>
                 <div className="swatches">
                   {product.colors.map((c) => (
-                    <button key={c} className={`swatch ${c === chosen ? "is-active" : ""}`} style={{ background: c }} onClick={() => setColor(c)} aria-label={colorName(c)} title={colorName(c)} />
+                    <button key={c.name} className={`swatch ${c === chosen ? "is-active" : ""}`} style={{ background: c.hex }} onClick={() => pickColor(c)} aria-label={c.name} title={c.name} />
                   ))}
                 </div>
               </div>
@@ -90,7 +96,7 @@ export default function ProductDetail() {
               </div>
 
               <a className="btn btn-wa btn-lg btn-block wiggle-hover" href={orderHref} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={22} /> Order on WhatsApp · {formatPrice(product.price * qty)}
+                <WhatsAppIcon size={22} /> Order on WhatsApp · {total}
               </a>
               <p className="order-note">Tap to open WhatsApp with your order pre-filled. We'll confirm stock &amp; delivery in minutes.</p>
 
@@ -118,8 +124,7 @@ export default function ProductDetail() {
               {tab === "specs" && (
                 <table className="spec-table">
                   <tbody>
-                    <tr><th>Recommended age</th><td>{product.age}</td></tr>
-                    {Object.entries(product.specs).map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}
+                                        {Object.entries(product.specs).map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}
                   </tbody>
                 </table>
               )}
@@ -144,7 +149,7 @@ export default function ProductDetail() {
       )}
 
       <div className="mobile-order-bar">
-        <div><small>{product.name}</small><strong>{formatPrice(product.price * qty)}</strong></div>
+        <div><small>{product.name}</small><strong>{total}</strong></div>
         <a className="btn btn-wa" href={orderHref} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Order</a>
       </div>
     </>

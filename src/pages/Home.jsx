@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { CATEGORIES, PRODUCTS, STORE } from "../data/products";
 import { ART } from "../lib/art";
 import { waLink, generalMessage } from "../lib/whatsapp";
@@ -13,13 +13,16 @@ const STEPS = [
 
 const REVIEWS = [
   { name: "Ayesha K.", area: "Gulshan-e-Iqbal", text: "Bought the 12V jeep for my son's birthday. Great quality and they delivered the same day. He hasn't stopped driving it!" },
-  { name: "Faraz A.", area: "North Nazimabad", text: "Very cooperative on WhatsApp, sent real videos before delivery. Cycle was exactly as shown. Highly recommended." },
+  { name: "Faraz A.", area: "North Nazimabad", text: "Very cooperative on WhatsApp, sent real videos before delivery. The bike was exactly as shown. Highly recommended." },
   { name: "Sana M.", area: "DHA", text: "Best prices I found in Karachi for ride-on cars. Packing was perfect and the remote control works great." },
 ];
 
 export default function Home() {
-  const featured = PRODUCTS.filter((p) => p.badge === "Best Seller" || p.badge === "New").slice(0, 8);
-  const deals = PRODUCTS.filter((p) => p.oldPrice);
+  const featured = [...PRODUCTS.filter((p) => p.badge === "New"), ...PRODUCTS.filter((p) => p.badge !== "New")].slice(0, 8);
+  const jeeps = PRODUCTS.filter((p) => p.category === "jeeps");
+  const jeepPrice = jeeps.filter((p) => p.price === 49999).length;
+  const photoOf = (id) => PRODUCTS.find((p) => p.id === id)?.images[0];
+  const catPhoto = (catId) => PRODUCTS.find((p) => p.category === catId && p.images.length)?.images[0];
 
   return (
     <>
@@ -37,7 +40,7 @@ export default function Home() {
               Ride, play &amp; <span className="hl hl-yellow">grow</span> with <span className="text-brand">Toys World</span>
             </h1>
             <p className="lead pop-in" style={{ animationDelay: "160ms" }}>
-              Battery cars, jeeps, bikes, scooters and toys your kids will love — with quick delivery across Karachi and easy ordering on WhatsApp.
+              12V ride-on jeeps, electric kids bikes and scooters your kids will love — with delivery across Karachi and easy ordering on WhatsApp.
             </p>
             <div className="hero-actions pop-in" style={{ animationDelay: "240ms" }}>
               <Link to="/products" className="btn btn-primary btn-lg">Shop Now <ArrowIcon size={18} /></Link>
@@ -60,8 +63,8 @@ export default function Home() {
             </div>
             <div className="hero-chip chip-1"><TruckIcon size={18} /> Fast delivery</div>
             <div className="hero-chip chip-2"><ShieldIcon size={18} /> Quality checked</div>
-            <div className="hero-mini mini-bike" dangerouslySetInnerHTML={{ __html: ART("bike", "#E91E63") }} />
-            <div className="hero-mini mini-toy" dangerouslySetInnerHTML={{ __html: ART("toy", "#C68B59") }} />
+            <div className="hero-mini mini-bike"><img src={photoOf("ego-dirt-bike")} alt="" /></div>
+            <div className="hero-mini mini-toy"><img src={photoOf("classic-vespa-scooter-98")} alt="" /></div>
           </div>
         </div>
       </section>
@@ -93,7 +96,11 @@ export default function Home() {
           <div className="cat-grid">
             {CATEGORIES.map((c, i) => (
               <Link to={`/products?category=${c.id}`} key={c.id} className="cat-card reveal" style={{ "--delay": `${i * 90}ms`, "--c": c.color }}>
-                <div className="cat-art" dangerouslySetInnerHTML={{ __html: ART(c.art, c.color) }} />
+                {catPhoto(c.id) ? (
+                  <div className="cat-art cat-photo"><img src={catPhoto(c.id)} alt={c.name} loading="lazy" /></div>
+                ) : (
+                  <div className="cat-art" dangerouslySetInnerHTML={{ __html: ART(c.art, c.color) }} />
+                )}
                 <div className="cat-info">
                   <h3>{c.name}</h3>
                   <p>{c.blurb}</p>
@@ -110,8 +117,8 @@ export default function Home() {
         <div className="container">
           <div className="section-head section-head-row reveal">
             <div>
-              <span className="eyebrow">Top picks</span>
-              <h2>Best sellers &amp; new arrivals</h2>
+              <span className="eyebrow">Our collection</span>
+              <h2>New arrivals &amp; featured rides</h2>
             </div>
             <Link to="/products" className="btn btn-ghost">View all products <ArrowIcon size={16} /></Link>
           </div>
@@ -126,14 +133,14 @@ export default function Home() {
         <div className="container">
           <div className="promo reveal">
             <div className="promo-copy">
-              <span className="eyebrow eyebrow-light">Limited-time deals</span>
-              <h2>Save up to {Math.max(...deals.map((p) => Math.round((1 - p.price / p.oldPrice) * 100)))}% on selected toys</h2>
-              <p>Perfect for birthdays, Eid and surprise gifts. Stocks are limited — message us to reserve yours.</p>
-              <Link to="/products?sale=1" className="btn btn-yellow btn-lg">See all deals <ArrowIcon size={18} /></Link>
+              <span className="eyebrow eyebrow-light">One price · {jeepPrice} models</span>
+              <h2>Ride-on jeeps at just Rs. 49,999</h2>
+              <p>Mercedes, Toyota, Police and Big Foot jeeps — 12V battery, big off-road tyres and parent remote. Perfect for birthdays, Eid and surprise gifts.</p>
+              <Link to="/products?category=jeeps" className="btn btn-yellow btn-lg">See all jeeps <ArrowIcon size={18} /></Link>
             </div>
             <div className="promo-art" aria-hidden="true">
               <div className="promo-spin" />
-              <div dangerouslySetInnerHTML={{ __html: ART("jeep", "#E53935") }} />
+              <div className="promo-photo"><img src={photoOf("toyota-super-jeep-red")} alt="" /></div>
             </div>
           </div>
         </div>
